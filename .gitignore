@@ -1,0 +1,5 @@
+part3_stellar_evolution_video/scenes/media/
+part3_stellar_evolution_video/scenes/__pycache__/
+part3_stellar_evolution_video/scenes/*.render.log
+part3_stellar_evolution_video/scenes/concat.txt
+*_draft.mp4
