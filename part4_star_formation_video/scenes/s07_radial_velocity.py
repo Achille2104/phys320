@@ -108,6 +108,7 @@ class S07_RadialVelocity(LessonScene):
             self.say(c)
         self.play(Write(l[3]))
         kb = key_box(l[3], "KEY RESULT  (7)")
+        kb[1].next_to(kb[0], LEFT, buff=0.15, aligned_edge=UP)
         self.play(Create(kb))
         self.say("We only see the velocity component along the line of sight, so multiply by sin i, where i is the orbit's "
                  "inclination (i = 90° edge-on). Equation (7).")
@@ -178,7 +179,8 @@ class S07_RadialVelocity(LessonScene):
                  f"Earth only {K_rv(MEARTH_CGS, YR_S) / 100:.2f} m/s. The lines are K ∝ P^(−1/3) for fixed planet mass.", extra=1)
         e9 = lp.c2p(1e-2, 0.09)
         fl = DashedLine(e9, lp.c2p(300, 0.09), color=KEY, stroke_width=1.5)
-        fll = M(r"9\ {\rm cm/s}:\ \Delta\lambda/\lambda=v/c=3\times10^{-10}", size=24, color=KEY).next_to(lp.c2p(1e-2, 0.09), DR, buff=0.08)
+        fll = VGroup(M(r"9\ {\rm cm/s}", size=24, color=KEY), M(r"\Delta\lambda/\lambda=3\times10^{-10}", size=22, color=KEY)
+                     ).arrange(DOWN, aligned_edge=LEFT, buff=0.08).next_to(lp.c2p(300, 0.09), RIGHT, buff=0.15)
         self.play(Create(fl), FadeIn(fll))
         self.say("To find an Earth twin, a spectrograph must detect Δλ/λ = v/c = 3 × 10⁻¹⁰ — measuring a wavelength to a "
                  "third of a billionth, and keep that precision for years.")

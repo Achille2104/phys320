@@ -12,14 +12,14 @@ class S12_Summary(LessonScene):
         for name, col in steps:
             row.add(T(name, size=21, color=col, weight=BOLD))
         for i, r in enumerate(row):
-            r.move_to([-4.2 + 4.2 * (i % 3), 1.3 if i < 3 else -0.1, 0])
+            r.move_to([-4.2 + 4.2 * (i % 3), 1.3 if i < 3 else -0.35, 0])
         arrows = VGroup(*[Arrow(row[i].get_right(), row[i + 1].get_left(), buff=0.15, stroke_width=3, color=GREY_B,
                                 max_tip_length_to_length_ratio=0.2) for i in (0, 1, 3, 4)])
-        arrows.add(CurvedArrow(row[2].get_bottom() + DOWN * 0.1, row[3].get_top() + UP * 0.1, angle=-0.5,
-                               stroke_width=3, color=GREY_B, tip_length=0.18))
+        arrows.add(Arrow(row[2].get_bottom() + DOWN * 0.05, row[3].get_top() + UP * 0.05, buff=0.1,
+                         stroke_width=3, color=GREY_B, max_tip_length_to_length_ratio=0.04))
         self.play(LaggedStart(*[FadeIn(r, shift=0.2 * RIGHT) for r in row], lag_ratio=0.2), Create(arrows), run_time=3)
         sub = T("…and four ways to find the planets: Doppler wobble, transits, direct imaging, microlensing",
-                size=21, color=SOFT).move_to([0, -1.35, 0])
+                size=21, color=SOFT).move_to([0, -1.6, 0])
         self.play(FadeIn(sub))
         self.say("Part 4 in one line. Cold, dense gas becomes Jeans-unstable, collapses and fragments into clusters of "
                  "stars with a universal mass distribution. Hot stars carve out H II regions; disks around young stars "
