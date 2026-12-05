@@ -120,7 +120,7 @@ class S11_HabitableZone(LessonScene):
         h = T("The habitable zone", size=28, weight=BOLD).to_edge(UP, buff=0.7)
         self.play(FadeIn(h))
         e = M(r"a_{\rm HZ}=\left[\frac{L_*(1-A)}{16\pi\sigma T^4}\right]^{1/2}\propto L_*^{1/2}", size=40, color=KEY)
-        e.move_to([0, 2.2, 0])
+        e.move_to([0, 1.75, 0])
         self.play(Write(e))
         kb = key_box(e, "KEY RESULT  (14)")
         self.play(Create(kb))

@@ -328,6 +328,8 @@ class LessonScene(Scene):
             self.header = None
         n = T(str(num) if num is not None else "★", size=90, color=ACCENT, weight=BOLD)
         t = T(title, size=46, weight=BOLD)
+        if t.width > 12.5:
+            t.scale_to_fit_width(12.5)
         g = VGroup(n, t).arrange(DOWN, buff=0.3)
         if source:
             s = T(source, size=22, color=SOFT, slant=ITALIC)

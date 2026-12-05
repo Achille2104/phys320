@@ -11,14 +11,15 @@ class S12_Summary(LessonScene):
         row = VGroup()
         for name, col in steps:
             row.add(T(name, size=21, color=col, weight=BOLD))
-        row.arrange(RIGHT, buff=0.75).move_to(UP * 0.5)
-        if row.width > 13:
-            row.scale_to_fit_width(13)
-        arrows = VGroup(*[Arrow(row[i].get_right(), row[i + 1].get_left(), buff=0.1, stroke_width=3, color=GREY_B,
-                                max_tip_length_to_length_ratio=0.25) for i in range(len(row) - 1)])
+        for i, r in enumerate(row):
+            r.move_to([-4.2 + 4.2 * (i % 3), 1.3 if i < 3 else -0.1, 0])
+        arrows = VGroup(*[Arrow(row[i].get_right(), row[i + 1].get_left(), buff=0.15, stroke_width=3, color=GREY_B,
+                                max_tip_length_to_length_ratio=0.2) for i in (0, 1, 3, 4)])
+        arrows.add(CurvedArrow(row[2].get_bottom() + DOWN * 0.1, row[3].get_top() + UP * 0.1, angle=-0.5,
+                               stroke_width=3, color=GREY_B, tip_length=0.18))
         self.play(LaggedStart(*[FadeIn(r, shift=0.2 * RIGHT) for r in row], lag_ratio=0.2), Create(arrows), run_time=3)
         sub = T("…and four ways to find the planets: Doppler wobble, transits, direct imaging, microlensing",
-                size=20, color=SOFT).next_to(row, DOWN, buff=0.6)
+                size=21, color=SOFT).move_to([0, -1.35, 0])
         self.play(FadeIn(sub))
         self.say("Part 4 in one line. Cold, dense gas becomes Jeans-unstable, collapses and fragments into clusters of "
                  "stars with a universal mass distribution. Hot stars carve out H II regions; disks around young stars "
@@ -34,20 +35,20 @@ class S12_Summary(LessonScene):
                 ["§7 Transits", "R_p, P, i ≈ 90°   (eq. 8)", "big, close-in planets", "P_tr ≈ R*/a is small"],
                 ["§8 Direct imaging", "the planet's own light (eq. 10)", "young hot giants, wide orbits", "contrast ~10⁻⁹ in reflection"],
                 ["§9 Microlensing", "a planet's spike in A(t) (eq. 12)", "planets at a few AU, faint hosts", "one-off, never repeats"]]
-        xs = [-6.6, -3.4, 0.2, 3.6]
+        xs = [-6.8, -4.1, -0.6, 2.95]
         tab = VGroup()
         for i, r in enumerate([head] + rows):
-            cells = VGroup(*[T(c, size=18 if i == 0 else 19, color=SOFT if i == 0 else (ACCENT if j == 0 else WHITE),
+            cells = VGroup(*[T(c, size=16 if i == 0 else 17, color=SOFT if i == 0 else (ACCENT if j == 0 else WHITE),
                                weight=BOLD if (j == 0 and i) else NORMAL) for j, c in enumerate(r)])
             for c, x in zip(cells, xs):
-                c.move_to([x, 1.55 - 0.72 * i, 0], aligned_edge=LEFT)
+                c.move_to([x, 1.6 - 0.66 * i, 0], aligned_edge=LEFT)
             tab.add(cells)
-        rule = Line([-6.7, 1.2, 0], [6.9, 1.2, 0], color=GREY_B, stroke_width=1.5)
+        rule = Line([-6.9, 1.27, 0], [6.9, 1.27, 0], color=GREY_B, stroke_width=1.5)
         self.play(FadeIn(tab[0]), Create(rule))
         for r in tab[1:]:
             self.play(FadeIn(r, shift=0.15 * UP), run_time=0.6)
         combo = T("Transit + RV together → true mass, radius and bulk density (eq. 9)", size=20, color="#7fdbca")
-        combo.move_to([0, -2.0, 0])
+        combo.move_to([0, -1.75, 0])
         self.play(FadeIn(combo))
         self.say("Each method sees a different slice of the planet population, and they are strongest in combination: "
                  "transits plus radial velocities give the bulk density, the first clue to what a planet is made of.",
@@ -78,11 +79,11 @@ class S12_Summary(LessonScene):
             e = M(tex, size=28, color=KEY)
             if e.width > 3.15:
                 e.scale_to_fit_width(3.15)
-            if e.height > 0.78:
-                e.scale_to_fit_height(0.78)
+            if e.height > 0.7:
+                e.scale_to_fit_height(0.7)
             l = T(lab, size=15, color=SOFT)
             cells.add(VGroup(e, l).arrange(DOWN, buff=0.08))
-        cells.arrange_in_grid(rows=4, cols=4, buff=(0.25, 0.28)).move_to(DOWN * 0.15)
+        cells.arrange_in_grid(rows=4, cols=4, buff=(0.25, 0.16)).move_to(UP * 0.3)
         self.play(FadeIn(hh))
         self.play(LaggedStart(*[FadeIn(c, shift=0.15 * UP) for c in cells], lag_ratio=0.12), run_time=5)
         self.say("And the fourteen key results, numbered as in your notes. Pause here: for each one, can you say where it "

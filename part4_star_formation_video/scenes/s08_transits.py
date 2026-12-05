@@ -161,7 +161,7 @@ class S08_Transits(LessonScene):
         self.play(Write(eqs[0]))
         self.say("The planet crosses a chord of about 2R* (for a central transit) at its orbital speed 2πa/P.")
         self.play(Write(eqs[1]))
-        kb = key_box(VGroup(eqs[1]), "KEY RESULTS  (8): depth · probability · duration")
+        kb = key_box(VGroup(eqs[1]), "KEY RESULTS  (8)")
         self.play(Create(kb))
         tE = YR_S / np.pi * RSUN_CGS / AU_CGS / 3600
         tJ = 11.86 * YR_S / np.pi * RSUN_CGS / (5.2 * AU_CGS) / 3600
@@ -201,7 +201,7 @@ class S08_Transits(LessonScene):
         for name, m, r, col in SS:
             rho = m * MEARTH_CGS / (4 / 3 * np.pi * (r * REARTH_CGS) ** 3)
             d = Dot(lp.c2p(m, r), radius=0.08, color=col)
-            lab = T(f"{name} {rho:.1f}", size=14, color=col).next_to(d, DR if name in ("Saturn", "Earth") else UL, buff=0.04)
+            lab = T(f"{name} {rho:.1f}", size=14, color=col).next_to(d, DR if name in ("Saturn", "Earth", "Neptune") else UL, buff=0.04)
             dots.add(VGroup(d, lab))
         self.play(LaggedStart(*[FadeIn(d) for d in dots], lag_ratio=0.12), run_time=2)
         self.say("The density distinguishes rocky planets (~5 g/cm³, like Earth) from gas giants (~1 g/cm³, like Jupiter; "

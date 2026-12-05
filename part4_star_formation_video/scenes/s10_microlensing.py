@@ -141,11 +141,11 @@ class S10_Microlensing(LessonScene):
         self.play(Create(kb))
         self.say("Solve for θ_E: the Einstein radius, equation (11). For perfect alignment, the source appears as a ring "
                  "of this angular radius.")
-        nt = note_tag("the boxed formula in the lecture notes\nis missing the square root").next_to(kb, RIGHT, buff=0.35)
+        nt = note_tag("the boxed formula in the lecture notes\nis missing the square root").next_to(kb, DOWN, buff=0.25)
         self.play(FadeIn(nt))
         th = theta_E(0.5, 4, 8)
         num = M(r"M=0.5M_\odot,\ D_L=4,\ D_S=8\ {\rm kpc}:\ \theta_E\approx" + f"{th * 206265e3:.1f}" + r"\ {\rm mas}",
-                size=30).move_to([0, -1.6, 0])
+                size=30).move_to([0, -1.95, 0])
         self.play(FadeIn(num))
         self.say(f"Careful: the boxed formula in the notes is missing the square root. Numbers: a 0.5 M☉ lens halfway to "
                  f"the Galactic centre gives θ_E ≈ {th * 206265e3:.1f} milli-arcseconds — far too small to resolve. We never see "
@@ -206,7 +206,7 @@ class S10_Microlensing(LessonScene):
         self.play(Create(ring), FadeIn(rl), FadeIn(lens), Create(ax), FadeIn(yl), FadeIn(axt), FadeIn(xt), Create(one))
         self.add(objs, lens, cv)
         eq = VGroup(M(r"A(u)=\frac{u^2+2}{u\sqrt{u^2+4}},\quad u(t)=\left[u_0^2+\left(\frac{t-t_0}{t_E}\right)^2\right]^{1/2}",
-                      size=28, color=KEY)).move_to([0, 2.62, 0])
+                      size=28, color=KEY)).move_to([0.6, 2.45, 0])
         self.say("Let the source drift behind the lens (sizes in units of θ_E, source enlarged for visibility). Solving the "
                  "lens equation, every point of the source has two images: one outside the Einstein ring, one inside.",
                  wait=0)

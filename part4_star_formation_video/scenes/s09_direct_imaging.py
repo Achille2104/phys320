@@ -73,7 +73,7 @@ class S09_DirectImaging(LessonScene):
             c = refl_contrast(a)
             px = S + RIGHT * min(th, 1.75)
             g = VGroup(Dot(px, radius=0.05, color="#e0b070"), Dot(lp.c2p(a, c), radius=0.08, color=WHITE))
-            g.add(T(f"a = {a:.3g} AU   θ = {th:.2g}″   contrast = {sci(c)}", size=20).move_to([0, -2.25, 0]))
+            g.add(T(f"a = {a:.3g} AU   θ = {th:.2g}″   contrast = {sci(c)}", size=20).move_to([0, -1.98, 0]))
             return g
 
         lv = always_redraw(live)
@@ -97,7 +97,7 @@ class S09_DirectImaging(LessonScene):
         k2 = (RJUP_CGS / RSUN_CGS) ** 2
         refl = refl_contrast(5.2)
         curves = [
-            (lambda l: refl, GREY_B, "reflected light (Jupiter, 5.2 AU)", (0.6, 3e-9)),
+            (lambda l: refl, GREY_B, "reflected light (Jupiter, 5.2 AU)", (3.3, 1.5e-8)),
             (lambda l: k2 * planck_lam(l * 1e-4, 1000) / planck_lam(l * 1e-4, 5800) + refl, "#ff9f43",
              "young giant, 1000 K, glowing by its own heat", (2.0, 3e-3)),
             (lambda l: k2 * planck_lam(l * 1e-4, 120) / planck_lam(l * 1e-4, 5800) + refl, "#e0b070",
