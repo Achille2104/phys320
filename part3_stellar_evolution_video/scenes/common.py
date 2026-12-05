@@ -8,6 +8,25 @@ Every scene file imports * from here.  Conventions:
 from manim import *
 import numpy as np
 import textwrap
+import hashlib
+import json
+import os
+
+# ---- narration (voice-over) ----------------------------------------------
+# Clips are made by ../narration/tts.py, one per caption, named by the caption id.
+# Set NARRATION=0 in the environment to render the silent, caption-only version.
+_AUDIO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "narration", "audio")
+_DURS = {}
+if os.environ.get("NARRATION", "1") != "0" and os.path.exists(os.path.join(_AUDIO, "durations.json")):
+    _DURS = json.load(open(os.path.join(_AUDIO, "durations.json")))
+
+
+def _clip(text):
+    """(path, duration) of the narration clip for this caption text, or (None, 0)."""
+    cid = hashlib.sha1(text.encode()).hexdigest()[:12]
+    if cid in _DURS and os.path.exists(os.path.join(_AUDIO, cid + ".wav")):
+        return os.path.join(_AUDIO, cid + ".wav"), _DURS[cid]
+    return None, 0.0
 
 # --------------------------------------------------------------------------
 # Style
@@ -285,10 +304,15 @@ class LessonScene(Scene):
         anims = [FadeIn(g, shift=0.12 * UP)]
         if self.cap is not None:
             anims.append(FadeOut(self.cap))
+        clip, dur = _clip(text)
+        t0 = self.now()
+        if clip:
+            self.add_sound(clip)
         self.play(*anims, run_time=rt)
         self.cap = g
-        need = 0.9 + 0.30 * len(text.split()) + extra
-        self._deadline = self.now() + need
+        # hold the caption for the reading time, or until the voice has finished (+ a breath)
+        need = max(0.9 + 0.30 * len(text.split()), dur + 0.45) + extra
+        self._deadline = t0 + need
         if wait is None:
             self.catch_up()
         elif wait > 0:
@@ -315,10 +339,14 @@ class LessonScene(Scene):
             s.next_to(t, DOWN, buff=0.35)
         g.move_to(ORIGIN)
         line = Line(LEFT * 3, RIGHT * 3, color=ACCENT, stroke_width=2).next_to(t, UP, buff=0.18)
+        clip, dur = _clip(f"{num}|{title}")
+        t0 = self.now()
+        if clip:
+            self.add_sound(clip)
         self.play(FadeIn(n, scale=0.6), Write(t), GrowFromCenter(line), run_time=1.4)
         if source:
             self.play(FadeIn(g[2]), run_time=0.5)
-        self.wait(1.6)
+        self.wait(max(1.6, dur + 0.4 - (self.now() - t0)))
         small = T(f"{num}   {title}", size=22, color=SOFT).to_corner(UL, buff=0.28)
         self.play(FadeOut(VGroup(g, line), shift=0.3 * UP), FadeIn(small), run_time=0.8)
         self.header = small

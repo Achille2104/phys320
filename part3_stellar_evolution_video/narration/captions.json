@@ -1,0 +1,1038 @@
+[
+ {
+  "scene": "s00_intro.py",
+  "line": 32,
+  "kind": "say",
+  "text": "Every star spends most of its life on the main sequence, fusing hydrogen into helium in its core. What happens next depends almost entirely on one number: its MASS.",
+  "id": "7fd1929a7580"
+ },
+ {
+  "scene": "s00_intro.py",
+  "line": 56,
+  "kind": "say",
+  "text": "Mass sets the star's radius, luminosity, surface temperature, how long it lives, how it evolves after the main sequence, and which remnant it leaves behind.",
+  "id": "2b41e5065c5b"
+ },
+ {
+  "scene": "s00_intro.py",
+  "line": 58,
+  "kind": "say",
+  "text": "Low- and intermediate-mass stars end as white dwarfs. Massive stars explode as supernovae and leave neutron stars or black holes. This video follows the notes section by section.",
+  "id": "33c32e20848c"
+ },
+ {
+  "scene": "s00_intro.py",
+  "line": 77,
+  "kind": "say",
+  "text": "Tip: key results are boxed in red, exactly like the red equations in your notes. Pause whenever a derivation is on screen and try to reproduce it yourself.",
+  "id": "e41c3234702e"
+ },
+ {
+  "scene": "s01_main_sequence.py",
+  "line": 15,
+  "kind": "section",
+  "text": "1|The main sequence and the role of mass",
+  "id": "85047e31e0df"
+ },
+ {
+  "scene": "s01_main_sequence.py",
+  "line": 34,
+  "kind": "say",
+  "text": "All main-sequence (MS) stars are powered by the same thing: hydrogen fusing into helium in the core. Yet they look completely different — and the reason is their mass.",
+  "id": "ee5b41089000"
+ },
+ {
+  "scene": "s01_main_sequence.py",
+  "line": 45,
+  "kind": "say",
+  "text": "Notice how steep the luminosity is: a 10 M☉ star is 10× heavier than the Sun but about 3000× brighter. Roughly L ∝ M^α with α ≈ 3.5. That will decide the lifetime.",
+  "id": "e40c467e66c0"
+ },
+ {
+  "scene": "s01_main_sequence.py",
+  "line": 56,
+  "kind": "say",
+  "text": "The total fuel available scales with the mass M. The rate at which it is burnt is the luminosity L. So the lifetime is simply fuel divided by burning rate: τ ∝ M/L.",
+  "id": "bdcd7676ca9f"
+ },
+ {
+  "scene": "s01_main_sequence.py",
+  "line": 59,
+  "kind": "say",
+  "text": "Plug in the mass–luminosity relation L ∝ M^α ...",
+  "id": "28ae0b43dfa2"
+ },
+ {
+  "scene": "s01_main_sequence.py",
+  "line": 63,
+  "kind": "say",
+  "text": "... and τ ∝ M^(1−α) ≈ M^−2.5. Massive stars have more fuel, but they burn it so furiously that they die far sooner. Equation (1) of the notes.",
+  "id": "6559355ed5f4"
+ },
+ {
+  "scene": "s01_main_sequence.py",
+  "line": 74,
+  "kind": "say",
+  "text": "Only the core — about 10% of the star's hydrogen — is ever burnt on the MS, and H→He fusion turns 0.7% of that mass into energy (E = 0.007 Mc²). Divide by L☉: ten billion years.",
+  "id": "673526c8063c"
+ },
+ {
+  "scene": "s01_main_sequence.py",
+  "line": 116,
+  "kind": "say",
+  "text": "Let's race them. Each tank is the hydrogen available for core fusion; it drains at a rate set by L. Time runs on a logarithmic axis, from a million years onwards.",
+  "id": "46da5e076236"
+ },
+ {
+  "scene": "s01_main_sequence.py",
+  "line": 129,
+  "kind": "say",
+  "text": "The 10 M☉ star is done after only ~2 × 10⁷ yr.",
+  "id": "e365d5669a0b"
+ },
+ {
+  "scene": "s01_main_sequence.py",
+  "line": 133,
+  "kind": "say",
+  "text": "The Sun empties its core after ~10¹⁰ yr.",
+  "id": "845040446b09"
+ },
+ {
+  "scene": "s01_main_sequence.py",
+  "line": 142,
+  "kind": "say",
+  "text": "Stop the clock at the present age of the Universe: the 0.5 M☉ star has used only ~30% of its fuel (τ ≈ 5 × 10¹⁰ yr). Every such star ever born is still on the main sequence!",
+  "id": "a6ff887ad168"
+ },
+ {
+  "scene": "s01_main_sequence.py",
+  "line": 176,
+  "kind": "say",
+  "text": "On log–log axes the power law is a straight line of slope −2.5. The dots are Maoz's detailed model values (0.5 → 5×10¹⁰ yr, 1 → 10¹⁰ yr, 10 M☉ → 2×10⁷ yr).",
+  "id": "533d2ec346d4"
+ },
+ {
+  "scene": "s01_main_sequence.py",
+  "line": 191,
+  "kind": "say",
+  "text": "Where the line crosses 1.4 × 10¹⁰ yr: stars below ~0.8 M☉ have never left the main sequence. And low-mass stars are by far the most numerous (the IMF, Part 4) — though many are too faint to see.",
+  "id": "dfaf90894a0b"
+ },
+ {
+  "scene": "s02_clusters.py",
+  "line": 21,
+  "kind": "section",
+  "text": "1.1|Star clusters and ages",
+  "id": "dd40dec72e04"
+ },
+ {
+  "scene": "s02_clusters.py",
+  "line": 43,
+  "kind": "say",
+  "text": "Our Galaxy (edge-on) has about 150 globular clusters. They are NOT in the disk: they swarm in a roughly spherical halo around the Galaxy.",
+  "id": "ff7e62ff8926"
+ },
+ {
+  "scene": "s02_clusters.py",
+  "line": 73,
+  "kind": "say",
+  "text": "This is why clusters are so precious: a cluster is a snapshot of stars of ALL masses taken at ONE age, all at the same distance. Mass is the only variable.",
+  "id": "1b59d1076c24"
+ },
+ {
+  "scene": "s02_clusters.py",
+  "line": 133,
+  "kind": "say",
+  "text": "Now let's age a cluster. Start very young: every star, whatever its mass, sits on the main sequence — a band running from hot and bright to cool and faint.",
+  "id": "b1be93efa6ac"
+ },
+ {
+  "scene": "s02_clusters.py",
+  "line": 136,
+  "kind": "say",
+  "text": "As time passes, the most massive stars exhaust their core hydrogen first, peel off the MS and become giants (then remnants). The MS is eaten from the top down.",
+  "id": "ac1af11695fb"
+ },
+ {
+  "scene": "s02_clusters.py",
+  "line": 144,
+  "kind": "say",
+  "text": "After ~12 Gyr only stars below ~0.9 M☉ remain on the MS. The upper MS is missing — just like the observed colour–magnitude diagram of the globular cluster M55 in the lectures.",
+  "id": "8a9c144277ab"
+ },
+ {
+  "scene": "s02_clusters.py",
+  "line": 152,
+  "kind": "say",
+  "text": "So: read off the turn-off mass, set the MS lifetime of that mass equal to the cluster age. Globular clusters come out at 10–13 Gyr. (A colour–magnitude diagram is just the observer's HR diagram: colour ↔ temperature, magnitude ↔ luminosity.)",
+  "id": "757233f5a38a"
+ },
+ {
+  "scene": "s02_clusters.py",
+  "line": 160,
+  "kind": "say",
+  "text": "A side remark from the notes: stars are unresolved points of light, so we almost never measure their radius directly. Two indirect ways:",
+  "id": "016266e24a33"
+ },
+ {
+  "scene": "s02_clusters.py",
+  "line": 214,
+  "kind": "say",
+  "text": "② In an eclipsing binary seen edge-on, the stars pass in front of each other. The durations of the dips, combined with the orbital speed from Doppler shifts, give both radii.",
+  "id": "a1f368f6c1cc"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 11,
+  "kind": "section",
+  "text": "2|Post-main-sequence evolution",
+  "id": "c3d5d61ff654"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 33,
+  "kind": "say",
+  "text": "Follow a Sun-like star. Left: a cut through the star. Right: its position on the HR diagram. On the main sequence, hydrogen burns to helium in the core (blue).",
+  "id": "30fc444014aa"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 51,
+  "kind": "say",
+  "text": "Once ~10% of the star's hydrogen has been burnt, the core is nearly pure helium. Fusion stops there, so the core loses its pressure support...",
+  "id": "5b9a57c58d64"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 66,
+  "kind": "say",
+  "text": "... and contracts. By the virial theorem a self-gravitating gas that contracts gets HOTTER: half the gravitational energy released goes into heating it. The core contracts and heats.",
+  "id": "c94b2484ccef"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 83,
+  "kind": "say",
+  "text": "Hydrogen keeps burning in a SHELL around the inert He core. The shell is hotter and denser than the old core was, so it burns faster: the luminosity rises.",
+  "id": "fea5bd1bfa71"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 94,
+  "kind": "say",
+  "text": "The envelope absorbs this energy and expands enormously. The star climbs the red giant branch: huge radius, cool surface (red), very high luminosity.",
+  "id": "c291a0d90f0d"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 105,
+  "kind": "say",
+  "text": "The He core keeps contracting and heating until T ≳ 10⁸ K and ρ ~ 10⁴ g cm⁻³. Why so hot? Helium nuclei carry charge +2, so the Coulomb barrier is much higher than for H fusion (~10⁷ K).",
+  "id": "ea0c68680513"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 131,
+  "kind": "say",
+  "text": "Two alphas (⁴He nuclei) fuse into ⁸Be — which is unstable and falls apart almost immediately. Only at very high density can a THIRD alpha hit it before it decays...",
+  "id": "93333a31d2a0"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 142,
+  "kind": "say",
+  "text": "... forming carbon-12 and releasing 7.275 MeV as a gamma ray. Three alphas → one carbon: the triple-alpha reaction (eq. 2).",
+  "id": "5066bd8ae0be"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 155,
+  "kind": "say",
+  "text": "Some carbon captures one more alpha and becomes oxygen-16. So helium burning leaves a carbon–oxygen (C/O) core.",
+  "id": "9d5ba60aa465"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 167,
+  "kind": "say",
+  "text": "In stars below ~2 M☉ the He core is degenerate. Normally a hotter gas expands and cools (a thermostat). A degenerate gas doesn't expand when heated, so ignition runs away: the helium flash.",
+  "id": "12b81ef03d42"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 187,
+  "kind": "say",
+  "text": "Now the star sits on the horizontal branch: helium burns in the core, hydrogen in a shell around it. It's smaller and hotter than at the red-giant tip.",
+  "id": "407ac21ee24b"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 207,
+  "kind": "say",
+  "text": "Helium runs out in the core, leaving a C/O core. Now He AND H burn in two shells: the asymptotic giant branch (AGB). The star swells again and drives very strong winds.",
+  "id": "8ce6f954d6cc"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 222,
+  "kind": "say",
+  "text": "The winds expel the whole envelope as a planetary nebula: quasi-spherical shells enriched in C, N, O and Ne, ionized by the hot exposed core and glowing in emission lines.",
+  "id": "866d878533e0"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 229,
+  "kind": "say",
+  "text": "What remains is the bare C/O core: a white dwarf. It no longer burns anything; it just cools, sliding down to ever lower luminosity on the HR diagram.",
+  "id": "2929141b30a3"
+ },
+ {
+  "scene": "s03_low_mass.py",
+  "line": 245,
+  "kind": "say",
+  "text": "Summary for M ≲ 8 M☉: core H exhaustion → shell burning (red giant) → He ignition (flash if ≲2 M☉) → horizontal branch → AGB → planetary nebula, leaving a white dwarf.",
+  "id": "e71f033ba3ec"
+ },
+ {
+  "scene": "s04_massive.py",
+  "line": 21,
+  "kind": "section",
+  "text": "2.2|Massive stars (M ≳ 8 M☉): the onion",
+  "id": "08c2d28917b9"
+ },
+ {
+  "scene": "s04_massive.py",
+  "line": 45,
+  "kind": "say",
+  "text": "A massive star starts like any other, burning H → He in its core. But its core is hot enough to go much further: it ignites successively heavier fuels.",
+  "id": "6292696b111e"
+ },
+ {
+  "scene": "s04_massive.py",
+  "line": 53,
+  "kind": "say",
+  "text": "Each time a fuel runs out in the core, the core contracts and heats (virial theorem again) until the ashes of the previous stage ignite. The old fuel keeps burning in a shell outside.",
+  "id": "e8ffdaebc908"
+ },
+ {
+  "scene": "s04_massive.py",
+  "line": 67,
+  "kind": "say",
+  "text": "Carbon burning, for example, fuses two ¹²C nuclei into ²⁰Ne + ⁴He, or ²³Na + p, or ²³Mg + n. Then neon burning, oxygen burning → silicon, and finally silicon → iron.",
+  "id": "0379dcae1ccc"
+ },
+ {
+  "scene": "s04_massive.py",
+  "line": 78,
+  "kind": "say",
+  "text": "The result is an 'onion-skin' structure: an iron core, wrapped in shells of Si, O/Ne, C, He and H — each shell burning the fuel that the layer below has already exhausted.",
+  "id": "151417559d41"
+ },
+ {
+  "scene": "s04_massive.py",
+  "line": 103,
+  "kind": "say",
+  "text": "The stages get DRAMATICALLY shorter: ten million years of hydrogen, a million of helium, three hundred years of carbon, one year of oxygen... and silicon burning is over in days.",
+  "id": "034776cbc836"
+ },
+ {
+  "scene": "s04_massive.py",
+  "line": 111,
+  "kind": "say",
+  "text": "Scaled to a human day, that's hours, then seconds, then milliseconds. Two reasons: each stage releases LESS energy per nucleon, and late stages lose energy rapidly to neutrinos.",
+  "id": "a18e14b88623"
+ },
+ {
+  "scene": "s04_massive.py",
+  "line": 145,
+  "kind": "say",
+  "text": "Here is the binding energy per nucleon. Fusion releases energy only while it climbs this curve. The first step, H → He, is a huge climb: ~7 MeV per nucleon...",
+  "id": "498957c86c69"
+ },
+ {
+  "scene": "s04_massive.py",
+  "line": 158,
+  "kind": "say",
+  "text": "... but every later step gains only a few tenths of an MeV. The curve flattens towards iron, so each fuel stage has less energy to give and burns through faster.",
+  "id": "a64786229c91"
+ },
+ {
+  "scene": "s04_massive.py",
+  "line": 167,
+  "kind": "say",
+  "text": "Iron sits at the top of the curve. Fusing iron would cost energy rather than release it — so an iron core is dead ash. Nothing can be burnt there any more.",
+  "id": "63738129d026"
+ },
+ {
+  "scene": "s04_massive.py",
+  "line": 175,
+  "kind": "say",
+  "text": "The second reason: in late stages the core is so hot that it emits neutrinos copiously. They escape straight out, so the star must burn fuel even faster to keep up.",
+  "id": "41fe8ecd5064"
+ },
+ {
+  "scene": "s04_massive.py",
+  "line": 191,
+  "kind": "say",
+  "text": "Silicon keeps burning in a shell and dumping iron ash onto the core. The iron core grows... towards ~1.4 M☉, the Chandrasekhar mass (Section 3). Then it collapses (Section 4).",
+  "id": "2cc65052847b"
+ },
+ {
+  "scene": "s04_massive.py",
+  "line": 217,
+  "kind": "say",
+  "text": "The big picture: a few Myr to be born, 10⁶–10¹⁰ yr on the main sequence (set by mass), only ~10% of that as a giant, and then the remnant cools essentially forever.",
+  "id": "e06172cd40fd"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 16,
+  "kind": "section",
+  "text": "3|White dwarfs",
+  "id": "6a937e608f32"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 25,
+  "kind": "say",
+  "text": "The archetype is Sirius B, the faint companion of the brightest star in the sky. From its orbit we know its mass: about 1 M☉. But it is tiny.",
+  "id": "666e8510dc05"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 37,
+  "kind": "say",
+  "text": "A solar mass squeezed into an Earth-sized ball: mean density ~10⁶ g cm⁻³, a ton per cm³. What could possibly hold that up against gravity? Not ordinary gas pressure.",
+  "id": "760dca637b32"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 61,
+  "kind": "say",
+  "text": "Each particle is really a wave of size ~ the de Broglie wavelength λ = h/p, with thermal momentum p ≈ (3mkT)^½. While particles are far apart compared with λ, they behave classically.",
+  "id": "1f398e743e28"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 66,
+  "kind": "say",
+  "text": "Compress the gas: once the spacing between particles is smaller than λ, the waves overlap and quantum mechanics takes over. Electrons, having the smallest mass, have the LONGEST λ (λ_e/λ_p = √(m_p/m_e) ≈ 43), so they become degenerate first.",
+  "id": "81a45973329e"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 71,
+  "kind": "say",
+  "text": "Setting one electron per cube of side λ/2 (with one proton mass per electron) gives the density above which the electron gas is degenerate.",
+  "id": "08316b046029"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 97,
+  "kind": "say",
+  "text": "The Sun's core (150 g cm⁻³) is below its ρ_q ≈ 640 g cm⁻³: still classical, barely. A white dwarf's interior, at ~10⁶ g cm⁻³, is deep in the degenerate regime.",
+  "id": "38d594a6b11f"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 119,
+  "kind": "say",
+  "text": "Picture momentum space, divided into cells of volume h³ (Heisenberg). Pauli exclusion allows at most TWO electrons per cell: one spin-up, one spin-down.",
+  "id": "35f6ab421e77"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 137,
+  "kind": "say",
+  "text": "At T → 0, electrons fill the lowest cells first, so all states up to the Fermi momentum p_F are occupied: the 'Fermi sea'. Even at zero temperature, most electrons are forced to move FAST.",
+  "id": "47811b3d3109"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 141,
+  "kind": "say",
+  "text": "Counting states in a sphere (2 spins × 4πp²dp / h³) gives n_e ∝ p_F³. Squeeze in more electrons, and they must climb to higher momentum.",
+  "id": "bace668d7213"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 150,
+  "kind": "say",
+  "text": "Pressure is momentum flux: P = ⅓∫ n(p) p v dp. For non-relativistic electrons, v = p/m_e. Do the integral:",
+  "id": "d2cbdef417fd"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 159,
+  "kind": "say",
+  "text": "Equation (3): P_e ∝ n_e^(5/3). Look at what is MISSING: temperature. The pressure comes from quantum confinement (Pauli + Heisenberg), not from thermal motion.",
+  "id": "9ec237b4a3e9"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 175,
+  "kind": "say",
+  "text": "Let both cool down. The ordinary star loses pressure as it cools and must contract. The white dwarf's pressure doesn't care about T: it can cool forever WITHOUT contracting.",
+  "id": "11e3431ba418"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 191,
+  "kind": "say",
+  "text": "Hydrostatic equilibrium in scaling form: the central pressure needed to hold up a star of mass M and radius R is P_c ~ GM²/R⁴.",
+  "id": "ec1439c99f62"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 194,
+  "kind": "say",
+  "text": "Degeneracy supplies P ~ ρ^(5/3) ~ (M/R³)^(5/3).",
+  "id": "64c41fd8b270"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 198,
+  "kind": "say",
+  "text": "Equate them: R ∝ M^(−1/3). Surprise: MORE massive white dwarfs are SMALLER. Adding mass squeezes the electrons harder, and the star shrinks.",
+  "id": "252f8fb74360"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 256,
+  "kind": "say",
+  "text": "Let's see it as a balance. Trick: multiply both pressures by R⁴. Blue (needed against gravity, ∝ M²/R⁴) becomes FLAT. Orange (degeneracy, ∝ M^(5/3)/R⁵) falls as 1/R. They cross at the equilibrium radius.",
+  "id": "634ec0d7e197"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 259,
+  "kind": "say",
+  "text": "It's stable: squeeze the star (smaller R) and orange wins, pushing it back out; puff it up and blue wins, pulling it back in.",
+  "id": "2369131a0235"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 261,
+  "kind": "say",
+  "text": "Increase the mass: blue rises as M², orange only as M^(5/3), so the crossing slides to SMALLER R — that's R ∝ M^(−1/3).",
+  "id": "5bbd7f13d896"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 273,
+  "kind": "say",
+  "text": "At high density (small R) the electrons approach the speed of light: v → c instead of p/m_e. Then P ∝ n^(4/3) ∝ M^(4/3)/R⁴ — the same R⁻⁴ as gravity — so orange FLATTENS at small R, at height ∝ M^(4/3).",
+  "id": "c7765e6e49b7"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 276,
+  "kind": "say",
+  "text": "Blue rises as M², orange's flat floor only as M^(4/3). Watch what happens as the mass approaches 1.4 M☉...",
+  "id": "4c0689064555"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 286,
+  "kind": "say",
+  "text": "When both sides scale as R⁻⁴, R cancels: the balance fixes the MASS, not the radius. Only one mass works; above it, nothing can stop gravity. This is the Chandrasekhar limit, equation (5).",
+  "id": "19e120e4416f"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 321,
+  "kind": "say",
+  "text": "The full mass–radius relation (red): R ∝ M^(−1/3) at low mass (dashed), then the radius plunges to zero at the Chandrasekhar mass. On the right, a white dwarf of the current mass, to scale with Earth.",
+  "id": "0db5debf6b7e"
+ },
+ {
+  "scene": "s05_white_dwarfs.py",
+  "line": 339,
+  "kind": "say",
+  "text": "White dwarfs come from stars born with up to ~8 M☉: they shed most of their mass in winds and the planetary nebula, so the remnant core stays below 1.4 M☉.",
+  "id": "fb09bfc01d9a"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 11,
+  "kind": "section",
+  "text": "4|Core collapse, supernovae and neutron stars",
+  "id": "22c6d94f0df5"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 25,
+  "kind": "say",
+  "text": "Once the iron core grows past ~1.4 M☉, electron degeneracy can no longer hold it up. It collapses — in about a tenth of a second, the free-fall time at these densities (ρ ~ 10⁹–10¹⁰ g cm⁻³).",
+  "id": "0c038c09a414"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 27,
+  "kind": "say",
+  "text": "As it collapses it heats up, and two processes kick in that REMOVE pressure support, making the collapse run away:",
+  "id": "6ea7ffe97002"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 69,
+  "kind": "say",
+  "text": "Photodisintegration: the core is so hot that its gamma rays smash iron back into helium, and helium into free protons and neutrons. This UNDOES millions of years of fusion — and costs a lot of energy.",
+  "id": "306c99ef71d3"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 94,
+  "kind": "say",
+  "text": "Neutronization: electrons are squeezed into protons, making neutrons and neutrinos (which fly away). This removes the very electrons whose degeneracy pressure was supporting the core!",
+  "id": "9a1760638490"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 116,
+  "kind": "say",
+  "text": "Now watch the whole collapse. The inner core falls in at a good fraction of the speed of light...",
+  "id": "0f36fe44e0c2"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 128,
+  "kind": "say",
+  "text": "The collapse halts only at nuclear density (~10¹⁴ g cm⁻³), where NEUTRON degeneracy pressure takes over — the same physics as in white dwarfs, but with neutrons. A neutron star is born.",
+  "id": "df516271e3a7"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 139,
+  "kind": "say",
+  "text": "The infalling envelope slams into the rigid new neutron star and BOUNCES: an outward shock blows the rest of the star apart. This is a core-collapse supernova (spectral Types II, Ib and Ic).",
+  "id": "e056e5013c78"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 156,
+  "kind": "say",
+  "text": "Lecture estimate: count the nucleons in ~10 M☉ (mass / m_p) and multiply by the 8.8 MeV per nucleon needed to unbind iron: ~2 × 10⁵³ erg, released in a tenth of a second.",
+  "id": "e8ea3d97917c"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 161,
+  "kind": "say",
+  "text": "More fundamentally, the energy comes from gravity: collapsing 1.4 M☉ to a 10 km ball releases its binding energy GM²/R ≈ 5 × 10⁵³ erg (eq. 6).",
+  "id": "34acc904fa46"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 165,
+  "kind": "say",
+  "text": "For scale: the Sun would need 10²⁰ s — a thousand billion years, 100× its lifetime — to radiate that much.",
+  "id": "96fae3254d5c"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 198,
+  "kind": "say",
+  "text": "Split the energy into 10 000 squares. ~9 900 go into neutrinos, ~100 into the kinetic energy of the ejecta (10⁵¹ erg), and just ONE square is light — yet that light outshines the whole host galaxy for weeks.",
+  "id": "ad3dbb5f67ed"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 201,
+  "kind": "say",
+  "text": "Not just theory: neutrinos from SN 1987A (in the Large Magellanic Cloud) were detected on Earth — about two dozen events, a few hours before the light arrived.",
+  "id": "4580d337ff08"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 220,
+  "kind": "say",
+  "text": "Even neutrinos — which pass through the whole Earth without noticing — get trapped in a newborn neutron star. For M = 1.4 M☉, R = 12 km, the nucleon density is n ≈ 2 × 10³⁸ cm⁻³.",
+  "id": "f9053353af3f"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 223,
+  "kind": "say",
+  "text": "With a cross-section σ ~ 10⁻⁴² cm², the mean free path ℓ = 1/(nσ) is only ~40 m — tiny compared to R. So each neutrino random-walks its way out.",
+  "id": "6aeb1f098179"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 249,
+  "kind": "say",
+  "text": "A random walk of N steps of length ℓ only gets you a distance ℓ√N. To cover R you need N ~ (R/ℓ)² steps, taking a total time Nℓ/c = R²/(ℓc).",
+  "id": "14f6d76cc122"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 252,
+  "kind": "say",
+  "text": "Numbers: ~10 ms. Real numbers: R/ℓ ≈ 300, so each neutrino scatters ~10⁵ times on its way out — still fast enough to carry away the energy in seconds.",
+  "id": "9864f197fcd1"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 279,
+  "kind": "say",
+  "text": "Type Ia supernovae are different. A carbon–oxygen white dwarf in a binary gains mass (by accretion or a merger) and approaches the Chandrasekhar mass...",
+  "id": "ba1b46d0131c"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 288,
+  "kind": "say",
+  "text": "... carbon ignites in a runaway thermonuclear explosion that disrupts the WHOLE white dwarf. Nothing is left behind: no neutron star, no black hole.",
+  "id": "d70f303a2805"
+ },
+ {
+  "scene": "s06_core_collapse.py",
+  "line": 306,
+  "kind": "say",
+  "text": "Because they always blow up near the same mass, Type Ia supernovae reach nearly the same peak luminosity. That makes them distance indicators — the standard candles of Part 6.",
+  "id": "562bd38d9742"
+ },
+ {
+  "scene": "s07_neutron_stars.py",
+  "line": 6,
+  "kind": "section",
+  "text": "4.3|Neutron stars",
+  "id": "b91344dbc240"
+ },
+ {
+  "scene": "s07_neutron_stars.py",
+  "line": 14,
+  "kind": "say",
+  "text": "A neutron star is held up by the same physics as a white dwarf — degeneracy pressure — but of NEUTRONS. The degenerate pressure scales as 1/m (eq. 3), so at a given mass the radius scales as 1/m.",
+  "id": "fea6aeb93853"
+ },
+ {
+  "scene": "s07_neutron_stars.py",
+  "line": 17,
+  "kind": "say",
+  "text": "Swap m_e for m_n (1840× heavier): the radius drops by ~2000, from Earth-size to a few km. Detailed models (with nuclear forces) give R ≈ 10–12 km.",
+  "id": "d7d4705e070a"
+ },
+ {
+  "scene": "s07_neutron_stars.py",
+  "line": 33,
+  "kind": "say",
+  "text": "Visualise it: a white dwarf the size of Earth, crushed to a ball the size of a city. 1.4 M☉ in a sphere you could drive around in an hour.",
+  "id": "5e4da9718570"
+ },
+ {
+  "scene": "s07_neutron_stars.py",
+  "line": 48,
+  "kind": "say",
+  "text": "The density is that of an atomic nucleus. And like white dwarfs, neutron stars have a maximum mass — ~2–3 M☉ — but its exact value depends on poorly known nuclear physics. Above it: a black hole (Section 6).",
+  "id": "620f5b12dd65"
+ },
+ {
+  "scene": "s07_neutron_stars.py",
+  "line": 91,
+  "kind": "say",
+  "text": "The collapsing core keeps its angular momentum (ω ∝ R⁻², the spinning figure-skater) and its magnetic flux (field lines are frozen into the plasma, so B ∝ R⁻²). Shrink it ×10 →",
+  "id": "bfda5b79667f"
+ },
+ {
+  "scene": "s07_neutron_stars.py",
+  "line": 97,
+  "kind": "say",
+  "text": "... and ω, B grow ×100. A real core shrinks ~1000×, so spin and field grow by ~a million: neutron stars are born spinning fast with HUGE magnetic fields. That's exactly what we see as pulsars.",
+  "id": "e27e7c488b7c"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 8,
+  "kind": "section",
+  "text": "5|Pulsars",
+  "id": "cd6927a97aa1"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 73,
+  "kind": "say",
+  "text": "Pulsars are rotating, magnetized neutron stars. They beam radio waves along their magnetic poles, which are tilted relative to the spin axis. Each rotation, a beam sweeps across Earth: a pulse. The lighthouse effect.",
+  "id": "7a60d2d9798d"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 79,
+  "kind": "say",
+  "text": "Periods range from milliseconds to seconds — and they get slowly longer (Ṗ > 0). Where does the energy go, and why must these be neutron stars?",
+  "id": "0ae2eacd331e"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 101,
+  "kind": "say",
+  "text": "A spinning star can't rotate faster than break-up: at the equator, gravity must provide the centripetal acceleration, ω²R < GM/R².",
+  "id": "613b0201c501"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 105,
+  "kind": "say",
+  "text": "For a neutron star, P_min ≈ 0.5 ms. A white dwarf would fly apart if it spun faster than once every ~8 s. Pulsars with millisecond periods exist (the fastest: 1.4 ms), so only a neutron star will do.",
+  "id": "a1e5c46eefda"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 119,
+  "kind": "say",
+  "text": "Model the neutron star as a uniform sphere: I = ⅖MR² ≈ 10⁴⁵ g cm². Its rotational energy is ½Iω² with ω = 2π/P.",
+  "id": "042df78f5ddd"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 122,
+  "kind": "say",
+  "text": "Differentiate in time: dE/dt = Iωω̇, and since ω = 2π/P, ω̇ = −2πṖ/P². Put them together:",
+  "id": "ad9911489cbc"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 124,
+  "kind": "say",
+  "text": "Equation (7): measure just P and Ṗ, and you know how fast the pulsar is losing rotational energy.",
+  "id": "4b22a7f93550"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 147,
+  "kind": "say",
+  "text": "The Crab pulsar: P = 33 ms, Ṗ = 4.2 × 10⁻¹³. It loses ~5 × 10³⁸ erg/s of spin energy — about 10⁵ Suns — exactly enough to power the whole glowing Crab Nebula around it.",
+  "id": "08016bb5ce13"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 185,
+  "kind": "say",
+  "text": "The neutron star is a magnet with dipole moment m, tilted at angle α to the spin axis. The field at the pole is B = m/R³.",
+  "id": "1cc99ea68856"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 188,
+  "kind": "say",
+  "text": "The component along the spin axis is constant, but the perpendicular part m⊥ = m sin α sin ωt rotates — an oscillating dipole. Its second derivative is −ω² m⊥.",
+  "id": "7df09f2f60c3"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 191,
+  "kind": "say",
+  "text": "An accelerating dipole radiates (Larmor's formula, magnetic version): P_rad = 2 m̈⊥²/(3c³) ∝ B² R⁶ ω⁴. This radiation is what drains the spin.",
+  "id": "82494f1ff6fc"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 199,
+  "kind": "say",
+  "text": "Set the radiated power equal to the rotational energy loss (eq. 7) and solve for the field.",
+  "id": "9e511815bf9d"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 206,
+  "kind": "say",
+  "text": "Since sin α ≤ 1, this gives a LOWER limit on the field (eq. 8). With I = 10⁴⁵ and R = 10⁶ cm the prefactor is 3.2 × 10¹⁹.",
+  "id": "f12b4ec3c8ca"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 223,
+  "kind": "say",
+  "text": "For the Crab: B ≈ 4 × 10¹² gauss. Earth's field is 0.5 G; the strongest magnets humans can build reach ~10⁵–10⁶ G. A trillion-gauss field — just as flux conservation in the collapse predicted.",
+  "id": "0074678bd707"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 234,
+  "kind": "say",
+  "text": "From eq. (8), B² ∝ PṖ. If the field stays constant, PṖ is constant. Then P dP = (PṖ) dt integrates directly from birth (P₀) to now.",
+  "id": "a793433d74ae"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 239,
+  "kind": "say",
+  "text": "If the pulsar has spun down a lot since birth (P ≫ P₀), the age is just τ = P/(2Ṗ): the characteristic age, eq. (9).",
+  "id": "d76ce5da2fb0"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 244,
+  "kind": "say",
+  "text": "For the Crab, τ ≈ 1250 yr. But we KNOW its true age: Chinese astronomers recorded the supernova in 1054 AD, ~970 yr ago. Let's see why they differ.",
+  "id": "025f373dd11a"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 276,
+  "kind": "say",
+  "text": "Here is P versus time, assuming PṖ = const and passing through today's P and Ṗ. If the pulsar were born spinning infinitely fast (P₀ = 0), it would have been born ~1250 years ago.",
+  "id": "7a41f0dd297d"
+ },
+ {
+  "scene": "s08_pulsars.py",
+  "line": 279,
+  "kind": "say",
+  "text": "Give it a realistic birth period of ~15 ms and the curve starts later — right at 1054 AD. The difference reflects P₀ not being negligible, and the braking not being purely dipolar.",
+  "id": "2a5ac660c7eb"
+ },
+ {
+  "scene": "s09_black_holes.py",
+  "line": 23,
+  "kind": "section",
+  "text": "6|Black holes",
+  "id": "4ea11e09a302"
+ },
+ {
+  "scene": "s09_black_holes.py",
+  "line": 58,
+  "kind": "say",
+  "text": "Throw a particle straight up from a body of mass M. Its total energy E = ½mv² − GMm/r is conserved. Three cases:",
+  "id": "75e79e789baf"
+ },
+ {
+  "scene": "s09_black_holes.py",
+  "line": 63,
+  "kind": "say",
+  "text": "Bound (E < 0): it falls back. Unbound (E > 0): it escapes with speed to spare. The dividing line is E = 0 — the escape velocity.",
+  "id": "745facc2b83d"
+ },
+ {
+  "scene": "s09_black_holes.py",
+  "line": 76,
+  "kind": "say",
+  "text": "Set v_esc = c: nothing, not even light, gets out from inside r_s = 2GM/c² ≈ 3 km × (M/M☉), eq. (10). By luck, this Newtonian argument gives exactly the GR event-horizon radius.",
+  "id": "4839348026af"
+ },
+ {
+  "scene": "s09_black_holes.py",
+  "line": 109,
+  "kind": "say",
+  "text": "Take the Sun (escape speed 618 km/s ≈ 0.002 c) and squeeze it, keeping its mass. The escape velocity grows as 1/√R...",
+  "id": "dc750ab2d17d"
+ },
+ {
+  "scene": "s09_black_holes.py",
+  "line": 119,
+  "kind": "say",
+  "text": "A white dwarf: v_esc ≈ 0.02 c. A neutron star: already ~half the speed of light! At R = r_s ≈ 3 km it reaches c: a black hole.",
+  "id": "40481b87bd2b"
+ },
+ {
+  "scene": "s09_black_holes.py",
+  "line": 140,
+  "kind": "say",
+  "text": "Examples: Earth would have to be crushed to a marble 1.8 cm across. A 1.4 M☉ neutron star has r_s = 4.1 km, only ~3× below its radius — so GR matters for neutron stars. A 10⁸ M☉ black hole is 2 AU in radius.",
+  "id": "00c787e7399c"
+ },
+ {
+  "scene": "s09_black_holes.py",
+  "line": 157,
+  "kind": "say",
+  "text": "Black holes form when the collapsing core is too heavy even for neutron degeneracy. Remarkably, a black hole is fully described by just its mass, spin and charge.",
+  "id": "935caf80fca2"
+ },
+ {
+  "scene": "s09_black_holes.py",
+  "line": 160,
+  "kind": "say",
+  "text": "We can't see them directly, so we find them through their gravity on nearby stars, and through the light emitted by matter falling in.",
+  "id": "c738e3f2363e"
+ },
+ {
+  "scene": "s09_black_holes.py",
+  "line": 198,
+  "kind": "say",
+  "text": "Seen from afar, a clock falling in ticks ever more slowly, and its light is redshifted more and more — infinitely at r_s. The outside observer never quite sees it cross: a 'frozen star'.",
+  "id": "630a63ad6255"
+ },
+ {
+  "scene": "s09_black_holes.py",
+  "line": 233,
+  "kind": "say",
+  "text": "Light passing a mass at impact parameter b is deflected by α = 4GM/(c²b) = 2r_s/b, eq. (11) — the closer it passes, the more it bends (angles exaggerated here). For the Sun it's 1.75 arcsec.",
+  "id": "dd0d5af49007"
+ },
+ {
+  "scene": "s10_accretion.py",
+  "line": 53,
+  "kind": "section",
+  "text": "7|Accreting compact objects",
+  "id": "764a7ad36389"
+ },
+ {
+  "scene": "s10_accretion.py",
+  "line": 69,
+  "kind": "say",
+  "text": "In a close binary each star sits inside a teardrop-shaped 'Roche lobe' — the region where its own gravity dominates (in the rotating frame). The two lobes touch at the inner Lagrange point L₁.",
+  "id": "08d13239e3e8"
+ },
+ {
+  "scene": "s10_accretion.py",
+  "line": 97,
+  "kind": "say",
+  "text": "If the companion swells (e.g. becomes a giant) and overflows its lobe, gas pours through L₁. It carries angular momentum, so it can't fall straight in: it forms an accretion disk around the compact object.",
+  "id": "369c2783f0b3"
+ },
+ {
+  "scene": "s10_accretion.py",
+  "line": 102,
+  "kind": "say",
+  "text": "Friction in the disk lets gas spiral slowly inward, heating it to millions of degrees: it glows in X-rays.",
+  "id": "00dca41fa450"
+ },
+ {
+  "scene": "s10_accretion.py",
+  "line": 114,
+  "kind": "say",
+  "text": "Matter falling from infinity to radius R releases its potential energy GM/R per gram. With an accretion rate Ṁ, that's L = GMṀ/R = η Ṁc², with efficiency η = GM/(Rc²) = r_s/(2R): eq. (12).",
+  "id": "f76622e6cdec"
+ },
+ {
+  "scene": "s10_accretion.py",
+  "line": 132,
+  "kind": "say",
+  "text": "Compare efficiencies (log scale). Fusion converts 0.7% of the rest mass. Accretion onto a neutron star or black hole: ~10% — more than ten times better than nuclear fusion! (Onto a white dwarf it's only ~10⁻⁴.)",
+  "id": "b39cdc107e82"
+ },
+ {
+  "scene": "s10_accretion.py",
+  "line": 144,
+  "kind": "say",
+  "text": "Accretion can't exceed the Eddington luminosity, where radiation pressure would blow the infalling gas away. Within that limit, it powers X-ray binaries, novae and the most luminous objects in the Universe: quasars.",
+  "id": "017fde5aa12d"
+ },
+ {
+  "scene": "s11_summary.py",
+  "line": 6,
+  "kind": "section",
+  "text": "8|Summary: stellar endpoints",
+  "id": "7a6a9634f89b"
+ },
+ {
+  "scene": "s11_summary.py",
+  "line": 39,
+  "kind": "say",
+  "text": "Everything in one line. Below 0.08 M☉ hydrogen never ignites (brown dwarfs). Up to ~8 M☉: a white dwarf. 8–20 M☉: a neutron star. Above ~20 M☉: a black hole. (The boundaries are approximate.)",
+  "id": "9078c494f669"
+ },
+ {
+  "scene": "s11_summary.py",
+  "line": 61,
+  "kind": "say",
+  "text": "The summary table from the notes. Notice the pattern down the 'supported by' column: thermal pressure, then electron degeneracy, then neutron degeneracy, then... nothing.",
+  "id": "f4a0c4c75bb6"
+ },
+ {
+  "scene": "s11_summary.py",
+  "line": 91,
+  "kind": "say",
+  "text": "And the twelve key results, in the order of the notes. Pause here: for each one, can you say where it comes from and what physics it encodes? If yes, you've got Part 3.",
+  "id": "d661ba0fb16c"
+ }
+]

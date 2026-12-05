@@ -28,3 +28,29 @@ python render_all.py draft # quick 480p preview
 ```
 
 A single scene: `cd scenes && manim -ql s05_white_dwarfs.py S05_WhiteDwarfs`.
+
+## Narration (voice-over)
+
+The voice is [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (open-weights TTS, voice `af_heart`), run locally,
+with a light "futuristic" treatment in ffmpeg (presence/air EQ, soft chorus, two short quiet echoes, compression,
+loudness normalisation to −16 LUFS). Each caption is spoken; the caption stays on screen until its sentence ends.
+
+```
+narration/
+  extract.py        # pulls every self.say(...) / self.section(...) text out of the scenes -> captions.json
+  spoken.py         # rule-based caption -> speakable text (M☉ -> "solar masses", 10¹⁰ -> "ten to the ten", ...)
+  overrides.py      # hand-written spoken versions of the maths-heavy captions (keyed by caption id)
+  build_script.py   # merges both -> script.json
+  tts.py            # script.json -> audio/<id>.wav + audio/durations.json   (cached, only redoes what changed)
+```
+
+```bash
+cd narration
+python extract.py && python build_script.py
+# Kokoro needs Python ≤ 3.12 (spaCy); keep it in its own venv:  pip install kokoro soundfile  (+ apt install espeak-ng)
+HF_HUB_DISABLE_XET=1 python tts.py --voice af_heart     # other voices: af_bella, af_nova, af_aoede, ...
+cd .. && python render_all.py hd
+```
+
+If you edit a caption, its id changes: re-run the three narration steps (an override for the old text is reported as
+stale). `NARRATION=0 python render_all.py hd` renders the silent, captions-only version.
