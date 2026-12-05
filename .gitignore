@@ -8,3 +8,4 @@ part4_star_formation_video/scenes/__pycache__/
 part4_star_formation_video/scenes/*.render.log
 part4_star_formation_video/scenes/concat.txt
 part4_star_formation_video/scenes/lens_cache.npz
+part4_star_formation_video/__pycache__/

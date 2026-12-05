@@ -34,5 +34,9 @@ python render_all.py draft # quick 480p preview
 
 A single scene: `cd scenes && manim -ql s04_hii.py S04_HII`.
 
+After rendering, `render_all.py` re-encodes each scene once with x264 (same CRF 23 as Manim, `slower` preset:
+about 30 % smaller at the same quality) and then joins them losslessly with ffmpeg's concat demuxer (`-c copy`),
+which keeps the 40-minute 1080p file under GitHub's 100 MB limit.
+
 `s10_microlensing.py` ray-traces 1.44 × 10⁸ light rays through a star + planet lens the first time it runs
 (about a minute) and caches the result in `scenes/lens_cache.npz` (ignored by git).
