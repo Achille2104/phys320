@@ -54,14 +54,14 @@ class S09_DirectImaging(LessonScene):
         lp = LogPlot((0.1, 100), (1e-12, 1e-6), width=5.6, height=3.4, x_label="orbital distance a (AU)",
                      y_label="reflected contrast L_p/L_*", x_ticks=[0.1, 1, 10, 100], y_ticks=[1e-12, 1e-10, 1e-8, 1e-6],
                      tick_fmt_x=lambda v: T(f"{v:g}", size=16, color=SOFT))
-        lp.move_to([-2.6, 0.2, 0])
+        lp.move_to([-2.6, 0.45, 0])
         cJ = lp.plot(lambda a: refl_contrast(a), (0.1, 100), color="#e0b070", stroke_width=3)
         cE = lp.plot(lambda a: refl_contrast(a, REARTH_CGS, 0.3), (0.1, 100), color=PLANET, stroke_width=3)
         lJ = T("Jupiter-size, A = 0.5", size=15, color="#e0b070").move_to(lp.c2p(0.5, 3e-7))
         lE = T("Earth-size, A = 0.3", size=15, color=PLANET).move_to(lp.c2p(0.45, 4e-10))
         self.play(Create(lp), Create(cJ), Create(cE), FadeIn(lJ), FadeIn(lE))
         # sky view at 10 pc
-        S = np.array([3.9, 0.3, 0])
+        S = np.array([3.9, 0.5, 0])
         sky = Square(side_length=3.6, stroke_color=GREY_B, fill_color=BLACK, fill_opacity=1).move_to(S)
         seeing = VGroup(*[Circle(radius=0.09 * k, stroke_width=0, fill_color=temp_color(5800), fill_opacity=0.2).move_to(S)
                           for k in range(1, 7)])
@@ -73,7 +73,7 @@ class S09_DirectImaging(LessonScene):
             c = refl_contrast(a)
             px = S + RIGHT * min(th, 1.75)
             g = VGroup(Dot(px, radius=0.05, color="#e0b070"), Dot(lp.c2p(a, c), radius=0.08, color=WHITE))
-            g.add(T(f"a = {a:.3g} AU   θ = {th:.2g}″   contrast = {sci(c)}", size=20).move_to([0, -1.98, 0]))
+            g.add(T(f"a = {a:.3g} AU   θ = {th:.2g}″   contrast = {sci(c)}", size=20).move_to([0, -2.05, 0]))
             return g
 
         lv = always_redraw(live)
