@@ -162,8 +162,8 @@ class S04_HII(LessonScene):
         h = T("How the H II region grows: the ionization front", size=28, weight=BOLD).to_edge(UP, buff=0.7)
         self.play(FadeIn(h))
         e = VGroup(M(r"Q_*\,dt=n\,4\pi r^2dr\;\;(\text{close to the star, no recombinations yet})", size=28),
-                   M(r"v_{\rm if}=\frac{dr}{dt}=\frac{Q_*}{4\pi r^2n}", size=40, color=KEY)).arrange(DOWN, buff=0.55)
-        e.move_to([0, 1.75, 0])
+                   M(r"v_{\rm if}=\frac{dr}{dt}=\frac{Q_*}{4\pi r^2n}", size=40, color=KEY)).arrange(DOWN, buff=0.75)
+        e.move_to([0, 1.65, 0])
         self.play(Write(e[0]))
         self.say("Switch the star on. Close to the star almost no recombinations have happened yet, so each photon reaching "
                  "the front ionizes one NEW atom. In time dt the front sweeps a shell 4πr²dr holding n·4πr²dr atoms.")

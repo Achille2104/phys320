@@ -200,7 +200,8 @@ class S03_IMF(LessonScene):
         l3 = M(r"\frac{L_{\rm tot}}{M_{\rm tot}}=\frac{\alpha-2}{\beta+1-\alpha}\,"
                r"\frac{m_2^{\beta+1-\alpha}-m_1^{\beta+1-\alpha}}{m_1^{2-\alpha}-m_2^{2-\alpha}}\,\frac{L_\odot}{M_\odot}",
                size=38, color=KEY)
-        VGroup(l0, l1, l2, l3).arrange(DOWN, buff=0.4).move_to([X, 0.4, 0])
+        VGroup(l0, l1, l2, l3).arrange(DOWN, buff=0.4).move_to([X, 0.55, 0])
+        l3.shift(DOWN * 0.3)
         self.play(Write(l0))
         self.say("A classic exam question (Midterm 2, HW3): how much light does a population of stars give per unit mass? "
                  "Use L ∝ M^β and measure masses in solar units.")
