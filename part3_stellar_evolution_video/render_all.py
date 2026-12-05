@@ -26,6 +26,39 @@ def render(item, flags, manim):
     return f, r.returncode
 
 
+def dur(path, stream="v:0"):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", stream, "-show_entries", "stream=duration",
+                        "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=True)
+    return float(r.stdout.strip())
+
+
+def assemble(clips, out, hd):
+    """Join the scene clips into one video.
+
+    The audio is rebuilt from the full-quality .wav Manim leaves next to each scene, padded to exactly that
+    scene's video length (so no drift accumulates over 12 scenes), and encoded once. The video is re-encoded
+    with x264 (crf 26, tuned for animation): visually identical here, and keeps the file under GitHub's 100 MB."""
+    tmp = SCENES / "assemble_tmp"
+    tmp.mkdir(exist_ok=True)
+    run = lambda *c: subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *map(str, c)], check=True)
+    vl, al = tmp / "video.txt", tmp / "audio.txt"
+    vl.write_text("".join(f"file '{c.resolve()}'\n" for c in clips))
+    has_audio = all(c.with_suffix(".wav").exists() for c in clips)
+    if has_audio:
+        for i, c in enumerate(clips):
+            run("-i", c.with_suffix(".wav"), "-af", "apad", "-t", f"{dur(c):.3f}", "-ar", 48000, "-ac", 1,
+                tmp / f"a{i:02d}.wav")
+        al.write_text("".join(f"file 'a{i:02d}.wav'\n" for i in range(len(clips))))
+    venc = ["-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", 26, "-pix_fmt", "yuv420p"] if hd \
+        else ["-c:v", "copy"]
+    ain = ["-f", "concat", "-safe", 0, "-i", al] if has_audio else []
+    aenc = ["-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac", "-b:a", "112k"] if has_audio else ["-an"]
+    run("-f", "concat", "-safe", 0, "-i", vl, *ain, *aenc, *venc, "-movflags", "+faststart", out)
+    for f in tmp.iterdir():
+        f.unlink()
+    tmp.rmdir()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("quality", nargs="?", default="hd", choices=QUAL)
@@ -39,11 +72,8 @@ def main():
             print(f"{'OK ' if rc == 0 else 'FAIL'} {f}", flush=True)
             if rc:
                 sys.exit(f"render failed, see scenes/{f}.render.log")
-    lst = SCENES / "concat.txt"
-    lst.write_text("".join(f"file 'media/videos/{f}/{folder}/{c}.mp4'\n" for f, c in ORDER))
     out = HERE / f"PHYS320_Part3_Stellar_Evolution{'' if a.quality == 'hd' else '_draft'}.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
-                    "-c", "copy", "-movflags", "+faststart", str(out)], check=True)
+    assemble([SCENES / f"media/videos/{f}/{folder}/{c}.mp4" for f, c in ORDER], out, a.quality == "hd")
     print("wrote", out)
 
 
