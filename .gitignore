@@ -3,3 +3,8 @@ part3_stellar_evolution_video/scenes/__pycache__/
 part3_stellar_evolution_video/scenes/*.render.log
 part3_stellar_evolution_video/scenes/concat.txt
 *_draft.mp4
+part4_star_formation_video/scenes/media/
+part4_star_formation_video/scenes/__pycache__/
+part4_star_formation_video/scenes/*.render.log
+part4_star_formation_video/scenes/concat.txt
+part4_star_formation_video/scenes/lens_cache.npz
