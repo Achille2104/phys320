@@ -136,9 +136,9 @@ class S11_HabitableZone(LessonScene):
         for i, r in enumerate([head] + rows):
             cells = VGroup(*[T(c, size=21, color=SOFT if i == 0 else (ACCENT if j == 0 else WHITE)) for j, c in enumerate(r)])
             for c, x in zip(cells, xs):
-                c.move_to([x, -0.55 - 0.55 * i, 0])
+                c.move_to([x, -0.75 - 0.55 * i, 0])
             tab.add(cells)
-        rule = Line([-5.4, -0.83, 0], [5.4, -0.83, 0], color=GREY_B, stroke_width=1.5)
+        rule = Line([-5.4, -1.03, 0], [5.4, -1.03, 0], color=GREY_B, stroke_width=1.5)
         self.play(FadeIn(tab[0]), Create(rule))
         self.play(FadeIn(tab[1]))
         self.say("Without a greenhouse effect, the habitable zone of the Sun runs from (255/373)² = 0.47 AU to "

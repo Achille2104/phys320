@@ -141,11 +141,11 @@ class S10_Microlensing(LessonScene):
         self.play(Create(kb))
         self.say("Solve for θ_E: the Einstein radius, equation (11). For perfect alignment, the source appears as a ring "
                  "of this angular radius.")
-        nt = note_tag("the boxed formula in the lecture notes\nis missing the square root").next_to(kb[0], LEFT, buff=0.3)
+        nt = note_tag("the boxed formula in the lecture notes\nis missing the square root").next_to(kb[0], DOWN, buff=0.2)
         self.play(FadeIn(nt))
         th = theta_E(0.5, 4, 8)
         num = M(r"M=0.5M_\odot,\ D_L=4,\ D_S=8\ {\rm kpc}:\ \theta_E\approx" + f"{th * 206265e3:.1f}" + r"\ {\rm mas}",
-                size=30).move_to([0, -1.95, 0])
+                size=30).move_to([0, -2.12, 0])
         self.play(FadeIn(num))
         self.say(f"Careful: the boxed formula in the notes is missing the square root. Numbers: a 0.5 M☉ lens halfway to "
                  f"the Galactic centre gives θ_E ≈ {th * 206265e3:.1f} milli-arcseconds — far too small to resolve. We never see "

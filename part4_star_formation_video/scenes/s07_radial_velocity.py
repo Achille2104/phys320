@@ -163,15 +163,16 @@ class S07_RadialVelocity(LessonScene):
         lp.move_to([1.3, 0.05, 0])
         self.play(Create(lp))
         for mp, col, lab in ((MJUP_CGS, "#e0b070", "1 Jupiter mass"), (MEARTH_CGS, PLANET, "1 Earth mass")):
+            Pl = 1.0 if mp == MJUP_CGS else 0.08
             c = lp.plot(lambda P, mp=mp: K_rv(mp, P * YR_S) / 100, (1e-2, 300), color=col, stroke_width=2)
             c.set_stroke(opacity=0.6)
-            t = T(lab, size=15, color=col).move_to(lp.c2p(1.0, K_rv(mp, 1.0 * YR_S) / 100) + UP * 0.25).rotate(-0.2)
+            t = T(lab, size=15, color=col).move_to(lp.c2p(Pl, K_rv(mp, Pl * YR_S) / 100) + UP * 0.25).rotate(-0.2)
             self.add(c, t)
         dots = VGroup()
         for name, m, P, col in PLANETS:
             K = K_rv(m, P * YR_S) / 100
             d = Dot(lp.c2p(P, K), radius=0.07, color=col)
-            where = {"Mars": DR, "Venus": DL, "Neptune": DR}.get(name, UR)
+            where = {"Mars": DR, "Venus": DL, "Uranus": UL}.get(name, UR)
             lab = T(f"{name} {K:.2g}", size=14, color=col).next_to(d, where, buff=0.05)
             dots.add(VGroup(d, lab))
         self.play(LaggedStart(*[FadeIn(d) for d in dots], lag_ratio=0.15), run_time=2)

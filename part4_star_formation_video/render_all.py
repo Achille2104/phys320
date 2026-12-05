@@ -4,6 +4,8 @@
 usage:  python render_all.py [draft|hd] [-j JOBS]
   draft : 854x480 @ 15 fps (fast preview)
   hd    : 1920x1080 @ 30 fps (default)
+Each scene is then re-encoded once with x264 (same CRF 23 as Manim, but the "slower" preset, ~30 % smaller at the same
+quality) so the joined file stays under GitHub's 100 MB limit; the join itself is a lossless ffmpeg concat (-c copy).
 Output: part4_star_formation_video/PHYS320_Part4_Star_Formation_ISM_Exoplanets[_draft].mp4
 """
 import argparse, subprocess, sys, pathlib, concurrent.futures as cf
@@ -26,6 +28,16 @@ def render(item, flags, manim):
     return f, r.returncode
 
 
+def squeeze(item, folder):
+    f, cls = item
+    src = SCENES / f"media/videos/{f}/{folder}/{cls}.mp4"
+    dst = SCENES / f"media/final/{folder}/{cls}.mp4"
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-c:v", "libx264", "-preset", "slower",
+                        "-crf", "23", "-pix_fmt", "yuv420p", "-profile:v", "high", "-an", str(dst)])
+    return f, r.returncode
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("quality", nargs="?", default="hd", choices=QUAL)
@@ -39,8 +51,12 @@ def main():
             print(f"{'OK ' if rc == 0 else 'FAIL'} {f}", flush=True)
             if rc:
                 sys.exit(f"render failed, see scenes/{f}.render.log")
+    with cf.ThreadPoolExecutor(a.jobs) as ex:
+        for f, rc in ex.map(lambda it: squeeze(it, folder), longest_first):
+            if rc:
+                sys.exit(f"re-encode failed for {f}")
     lst = SCENES / "concat.txt"
-    lst.write_text("".join(f"file 'media/videos/{f}/{folder}/{c}.mp4'\n" for f, c in ORDER))
+    lst.write_text("".join(f"file 'media/final/{folder}/{c}.mp4'\n" for f, c in ORDER))
     out = HERE / f"PHYS320_Part4_Star_Formation_ISM_Exoplanets{'' if a.quality == 'hd' else '_draft'}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-c", "copy", "-movflags", "+faststart", str(out)], check=True)
