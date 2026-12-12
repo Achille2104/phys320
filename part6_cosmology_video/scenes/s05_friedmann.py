@@ -380,7 +380,7 @@ class S05a_Friedmann(LessonScene):
                      T("equality\nz ≈ 3400", size=15, line_spacing=0.8).move_to(plot.c2p(aeq + 0.55, 14.6)))
         mld = VGroup(DashedLine(plot.c2p(aml, -2), plot.c2p(aml, 16), color=WHITE, stroke_width=1.5),
                      T(f"Λ takes over\nz ≈ {1 / 10 ** aml - 1:.2f}", size=15, line_spacing=0.8).move_to(plot.c2p(aml - 0.5, 14.6)))
-        eras = VGroup(T("radiation era", size=17, color=COL_RAD).move_to(plot.c2p(-4.6, 4.0)),
+        eras = VGroup(T("radiation era", size=17, color=COL_RAD).move_to(plot.c2p(-4.05, 4.0)),
                       T("matter era", size=17, color=COL_MAT).move_to(plot.c2p(-1.6, 8.5)),
                       T("Λ era", size=17, color=COL_DE).move_to(plot.c2p(0.55, 4.0)))
         self.play(FadeIn(ll))
@@ -391,7 +391,7 @@ class S05a_Friedmann(LessonScene):
         side.move_to([5.6, -0.4, 0]).to_edge(RIGHT, buff=0.25)
         self.play(FadeIn(side))
         self.say("So the early Universe was radiation-dominated; after z ≈ 3400 matter took over; and only recently, at "
-                 "z ≈ 0.35, did the constant Λ win. We live early in the Λ era.", extra=0.5)
+                 "z ≈ 0.36, did the constant Λ win. We live early in the Λ era.", extra=0.5)
         self.clear_stage()
 
 

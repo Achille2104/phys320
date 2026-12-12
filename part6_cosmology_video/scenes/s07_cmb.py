@@ -229,7 +229,7 @@ class S07_CMB(LessonScene):
             g = VGroup(T(f"T = {Tt.get_value():,.0f} K   (kT = {kTev():.2f} eV)", size=22, color=ACCENT),
                        T(f"fraction of photons above 13.6 eV: {sci(f, 1)}", size=19),
                        T(f"× {sci(ETA_INV, 1)} photons per baryon", size=19, color=SOFT),
-                       T(f"= {per:.2g} ionizing photons per baryon" if per < 10 else f"= {per:.0f} ionizing photons per baryon" if per < 1000 else f"= {sci(per, 1)} ionizing photons per baryon",
+                       T(f"= {per:.2g} ionizing photon{'' if round(per, 1) == 1 else 's'} per baryon" if per < 10 else f"= {per:.0f} ionizing photons per baryon" if per < 1000 else f"= {sci(per, 1)} ionizing photons per baryon",
                          size=21, color=KEY if per > 1 else COL_BAR))
             return g.arrange(DOWN, aligned_edge=LEFT, buff=0.14).move_to([3.95, 0.35, 0])
 
@@ -237,7 +237,7 @@ class S07_CMB(LessonScene):
         self.play(FadeIn(plot), Create(curve), Create(line), FadeIn(ll))
         self.add(tl, ro)
         self.say(f"The key fact from the notes: there are about 10⁹ photons for every baryon. With the notes' "
-                 f"parameters I get {ETA_INV:.1e} (411 CMB photons per cm³ against 2.6 × 10⁻⁷ baryons).", extra=0.4)
+                 f"parameters I get {sci(ETA_INV, 1)} (411 CMB photons per cm³ against 2.6 × 10⁻⁷ baryons).", extra=0.4)
         self.say("Even when the typical photon is far too weak, the red Wien tail above 13.6 eV can still hold more "
                  "than one ionizing photon per atom. Cool the Universe and watch.", wait=0)
         self.play(Tt.animate.set_value(T_ONE), run_time=6, rate_func=linear)
@@ -305,7 +305,7 @@ class S07_CMB(LessonScene):
         self.say("Why does it cool? Radiation's energy density is u = aT⁴ (Stefan–Boltzmann), and we found that "
                  "radiation dilutes as R⁻⁴: fewer photons per volume, each one redshifted.")
         self.play(Write(s2))
-        key = M(r"T\propto\frac{1}{R}\propto(1+z)", size=46, color=KEY).next_to(s2, RIGHT, buff=0.35)
+        key = M(r"T\propto\frac{1}{R}\propto(1+z)", size=46, color=KEY).next_to(g, RIGHT, buff=0.7)
         kbx = key_box(key, "KEY RESULT  (14)")
         self.play(Write(key), Create(kbx))
         alt = note_box("Same answer photon by photon: λ ∝ R (13), and Wien's law λ_max T = const, so T ∝ 1/R.", size=17, color=SOFT)
@@ -549,7 +549,7 @@ class S07_CMB(LessonScene):
         self.play(bv.animate.set_value(OM_B), run_time=2)
         self.catch_up()
         nb = note_box("Fitting all the peaks gives Ω_b ≈ 0.05 and Ω_DM ≈ 0.25:\nthe values in the table of §5.6.", size=17, color=SOFT)
-        nb.scale_to_fit_width(min(nb.width, 4.4)).move_to([4.55, 0.2, 0])
+        nb.scale_to_fit_width(min(nb.width, 4.4)).move_to([4.55, -0.65, 0])
         self.play(FadeIn(nb))
         self.say("Fitting the full spectrum gives Ω_b and Ω_DM: the numbers of the cosmic inventory in §5.6.", extra=0.3)
         self.remove(live2, R2)
@@ -655,7 +655,7 @@ class S07_CMB(LessonScene):
                     tick_size=15, label_size=16).move_to([-2.8, 0.1, 0])
         band = Rectangle(width=plot.c2p(0.3, 0)[0] - plot.c2p(0.05, 0)[0], height=plot.c2p(0, 0.255)[1] - plot.c2p(0, 0.235)[1], stroke_width=0,
                          fill_color=COL_BAR, fill_opacity=0.25).move_to([(plot.c2p(0.05, 0)[0] + plot.c2p(0.3, 0)[0]) / 2, plot.c2p(0, 0.245)[1], 0])
-        bl = T("observed in the oldest gas: Y ≈ 0.24–0.25", size=15, color=COL_BAR).next_to(band, DOWN, buff=0.06).align_to(band, RIGHT).shift(LEFT * 0.1)
+        bl = T("observed in the oldest gas:\nY ≈ 0.24–0.25", size=15, color=COL_BAR, line_spacing=0.8).next_to(band, DOWN, buff=0.06).align_to(band, RIGHT).shift(LEFT * 0.1)
         cur = plot.plot(lambda x: 2 * x / (1 + x), color=ACCENT, stroke_width=4)
         r = ValueTracker(0.1)
         dot = always_redraw(lambda: Dot(plot.c2p(r.get_value(), 2 * r.get_value() / (1 + r.get_value())), radius=0.08, color=WHITE))
