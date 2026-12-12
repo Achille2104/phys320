@@ -305,11 +305,11 @@ class S07_CMB(LessonScene):
         self.say("Why does it cool? Radiation's energy density is u = aT⁴ (Stefan–Boltzmann), and we found that "
                  "radiation dilutes as R⁻⁴: fewer photons per volume, each one redshifted.")
         self.play(Write(s2))
-        key = M(r"T\propto\frac{1}{R}\propto(1+z)", size=46, color=KEY).next_to(g, RIGHT, buff=0.7)
+        key = M(r"T\propto\frac{1}{R}\propto(1+z)", size=46, color=KEY).next_to(g, RIGHT, buff=0.7).shift(DOWN * 0.5)
         kbx = key_box(key, "KEY RESULT  (14)")
         self.play(Write(key), Create(kbx))
         alt = note_box("Same answer photon by photon: λ ∝ R (13), and Wien's law λ_max T = const, so T ∝ 1/R.", size=17, color=SOFT)
-        alt.next_to(g, DOWN, buff=0.45).align_to(g, LEFT)
+        alt.move_to([0, -0.4, 0])
         self.play(FadeIn(alt))
         self.say("Key result (14): the temperature falls as 1/R, so it rises as (1 + z) looking back. Photon by photon: "
                  "every wavelength stretches by the same factor, so the whole spectrum just slides.", extra=0.3)
@@ -548,7 +548,7 @@ class S07_CMB(LessonScene):
         self.play(bv.animate.set_value(0.025), run_time=4)
         self.play(bv.animate.set_value(OM_B), run_time=2)
         self.catch_up()
-        nb = note_box("Fitting all the peaks gives Ω_b ≈ 0.05 and Ω_DM ≈ 0.25:\nthe values in the table of §5.6.", size=17, color=SOFT)
+        nb = note_box("Fitting all the peaks gives\nΩ_b ≈ 0.05 and Ω_DM ≈ 0.25:\nthe values in the table of §5.6.", size=17, color=SOFT)
         nb.scale_to_fit_width(min(nb.width, 4.4)).move_to([4.55, -0.65, 0])
         self.play(FadeIn(nb))
         self.say("Fitting the full spectrum gives Ω_b and Ω_DM: the numbers of the cosmic inventory in §5.6.", extra=0.3)
