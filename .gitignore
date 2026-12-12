@@ -7,3 +7,10 @@ part3_stellar_evolution_video/narration/audio/
 part3_stellar_evolution_video/narration/.raw/
 part3_stellar_evolution_video/narration/__pycache__/
 __pycache__/
+part5_galaxies_video/scenes/media/
+part5_galaxies_video/scenes/__pycache__/
+part5_galaxies_video/scenes/*.render.log
+part5_galaxies_video/scenes/concat.txt
+part5_galaxies_video/scenes/overlaps.log
+part5_galaxies_video/*.render.log
+part5_galaxies_video/concat.txt
