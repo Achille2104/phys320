@@ -297,7 +297,7 @@ class S02_MilkyWay(LessonScene):
         self.play(FadeIn(fog))
         lf.set_value(0)
         self.add(sph, litd, trail, marker)
-        exl = M(r"f=\frac{L}{4\pi r^2}e^{-r/\ell}", size=30, color="#c8a27a").move_to([-1.75, 2.8, 0])
+        exl = M(r"f=\frac{L}{4\pi r^2}e^{-r/\ell}", size=30, color="#c8a27a").move_to([-1.3, 2.85, 0])
         self.play(FadeIn(exl))
         self.say("Finally, uniform stars but dusty space: the light is dimmed by e^(−r/ℓ). Distant stars look fainter than "
                  "they are, so the sphere grows more slowly...", wait=0)
