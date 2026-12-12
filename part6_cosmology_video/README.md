@@ -43,6 +43,31 @@ Everything plotted is computed from the equations:
 | `s07_cmb.py` | 7 | plasma fog with random-walking photons → recombination (Saha) → free streaming; why 3000 K (10⁹ photons per baryon); last-scattering surface; T ∝ 1/R (14) with a live redshifting blackbody; sky maps (uniform → dipole → 10⁻⁵ ripples); acoustic oscillations; CAMB power spectrum with Ω_k and Ω_b sliders (Ω_tot = 1); matter–radiation equality; Big Bang nucleosynthesis, Y = 0.25 |
 | `s08_summary.py` | — | the fourteen key equations, numbered as in the notes; the §5.6 table (0.046, 0.24, 0.71, 1.00 ± 0.02) |
 
+## Chapters (final video, 52:07)
+
+| Start | Notes section | What you see |
+|---|---|---|
+| 0:00 | intro | zoom from a star to the observable Universe; roadmap |
+| 1:01 | §1 Olbers' paradox | shells of stars, eq. (1), why the night sky is dark |
+| 4:22 | §2 Distance ladder | parallax → Cepheids → SNe Ia, overlapping rungs |
+| 10:14 | §3 Hubble's law | live v–d fit, H₀, Hubble time (eqs. 2–3) |
+| 15:59 | §4 Relativity & FLRW | curved space, lensing, FLRW metric (eq. 4), eq. (5) |
+| 22:41 | §5.1 Newtonian derivation | expanding shell → Friedmann eq. (6), three fates |
+| ≈25:25 | §5.2 Critical density & Ω | ρ_c (7) with check, Ω slider, eq. (8) |
+| ≈27:10 | §5.3 Fluid equation | eq. (9), dilution boxes, KEY (10), log-plot of eras |
+| 29:11 | §5.4 Acceleration equation | eq. (11), Einstein's static Universe |
+| ≈31:00 | §5.5 Solutions | R ∝ t^{2/3}, t^{1/2}, e^{Ht} (12), build-your-own-Universe slider |
+| ≈33:40 | §5.6 Composition & SNe | cosmic inventory, 1998 supernova evidence |
+| 34:54 | §6 Cosmological redshift | stretching wave (13), time dilation, lookback |
+| 41:28 | §7 CMB: recombination | plasma box → decoupling, Saha curve, why 3000 K |
+| ≈43:16 | §7 Last scattering | sphere diagram, z ≈ 1100, age check |
+| ≈44:08 | §7 Cooling | KEY (14) T ∝ 1/R, sliding blackbody 3000 K → 2.7 K |
+| ≈45:12 | §7 The CMB today | 160 GHz spectrum, sky maps: uniform → dipole → ripples |
+| ≈46:04 | §7 Sound waves & peaks | acoustic modes, CAMB spectrum with Ω_k and Ω_b sliders |
+| ≈48:00 | §7 Matter–radiation equality | z_eq ≈ 3400 with check |
+| ≈48:40 | §7 Big Bang nucleosynthesis | n/p = 1/7 → Y = 0.25, three pillars |
+| 50:15 | Summary | equations (1)–(14), table of §5.6 |
+
 ## Rendering
 
 ```bash
